@@ -85,7 +85,7 @@ If a pull request is squash-merged, its title becomes the commit title, so use t
   (see the README's Pipeline section for the `SNYK_TOKEN` secret). Run the same two commands locally, with `--severity-threshold=medium`, before tagging. The gate reads `fixedIn` from `snyk test --json` and does not use `--fail-on`, which only counts issues fixable by upgrading a direct dependency and so passed critical transitive issues that did have fixes.
   To accept a finding deliberately, prefer fixing it; otherwise record a documented, dated ignore with a reason in a
   `.snyk` policy file so the exception is reviewable. The parent `pom.xml` may override a version that Spring Boot
-  manages, to pick up a security fix sooner (none at present). Give each override a comment saying why, and remove it once
+  manages, to pick up a security fix sooner (currently `commons-codec.version`). Give each override a comment saying why, and remove it once
   the Spring Boot parent manages a version at least that new.
 
 The CI pipeline runs the tests on pull requests. Publishing to Maven Central is done by maintainers only, from version
