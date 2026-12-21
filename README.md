@@ -107,7 +107,7 @@ ten inputs and a hundred rules stays readable as a table, and rarely does as nes
 | Module | Purpose |
 | --- | --- |
 | `spring-boot-business-rules/` | Auto-configured library: DMN engine + REST endpoint |
-| `example/` | Spring Boot 4.2.0 app with a `CustomerRules` DMN model |
+| `example/` | Spring Boot 4.2.1 app with a `CustomerRules` DMN model |
 
 ## Using the artifact
 
@@ -187,20 +187,23 @@ trying inputs can work out your rules' thresholds. Protect it in the host applic
 
 ## Dependency versions
 
-This project builds on Spring Boot 4.2.0. Its own `pom.xml` raises one version that Spring Boot manages, `commons-codec`,
-to pick up a security fix sooner. **That override does not reach an application that uses Spring Boot's dependency
+This project builds on Spring Boot 4.2.1. Its own `pom.xml` raises three versions that Spring Boot manages, `commons-codec` and the two
+Jackson bills of materials (Jackson 2, which `kie-dmn-core` brings in, and Jackson 3), to pick up security fixes sooner. **That override does not reach an application that uses Spring Boot's dependency
 management.** You get the versions your own Spring Boot manages, so check them:
 
-| Library | Spring Boot 4.1.3 manages | Spring Boot 4.2.0 manages | Fixed in | What the fix is for |
+| Library | Spring Boot 4.1.3 manages | Spring Boot 4.2.1 manages | Fixed in | What the fix is for |
 | --- | --- | --- | --- | --- |
-| Logback (`logback.version`) | 1.5.38 | 1.6.6 | 1.6.5 | two path-traversal flaws (Common Vulnerabilities and Exposures (CVE) IDs CVE-2026-19880 and CVE-2026-104721) |
+| Logback (`logback.version`) | 1.5.38 | 1.6.8 | 1.6.5 | two path-traversal flaws (Common Vulnerabilities and Exposures (CVE) IDs CVE-2026-19880 and CVE-2026-104721) |
 | Commons Codec (`commons-codec.version`) | 1.21.0 (not affected) | 1.22.1 | 1.23.0 | NUL bytes in entry names can make different trees share a Git identifier (CVE-2026-124077) |
 
 The Logback flaws only matter if you use a `SiftingAppender` that discriminates on a Mapped Diagnostic Context (MDC)
 value. Upgrading to Spring Boot 4.2.0 picks up the fix.
 
 The Commons Codec flaw only matters if your application uses its `GitIdentifiers` class on names from an untrusted
-source. Spring Boot 4.2.0 does not manage a fixed version yet, so set `commons-codec.version` to `1.23.0` yourself.
+source. Spring Boot 4.2.1 does not manage a fixed version yet, so set `commons-codec.version` to `1.23.0` yourself.
+
+Spring Boot 4.2.1 manages Jackson 2.21.9 and 3.1.9. This project uses 2.21.10 and 3.1.10 (`jackson-2-bom.version` and
+`jackson-bom.version`). To get the same in your application, set those two properties to those versions.
 
 **If you are on Spring Boot 4.1.0 to 4.1.2**, upgrade to 4.2.0 or later. Those versions manage Spring Security 7.1.2 or
 older, which has CVE-2026-59333 (IP address matching ignores the address family, so a request from an IPv6 address can
