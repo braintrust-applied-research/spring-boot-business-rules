@@ -55,6 +55,14 @@
     <!-- Security override of a Spring Boot managed version: commons-codec 1.23.0 fixes CVE-2026-124077
          (SNYK-JAVA-COMMONSCODEC-22391319); Spring Boot 4.2.1 manages 1.22.1. Drop this once Boot manages 1.23.0+. -->
     <commons-codec.version>1.23.0</commons-codec.version>
+    <!-- Security overrides of Spring Boot managed versions: Boot 4.2.1 (the newest parent) manages jackson-databind 2.21.9
+         (Jackson 2, pulled in by kie-dmn-feel) and 3.1.9 (Jackson 3), both of which have newer patch releases.
+         2.21.10 / 3.1.10 fix CVE-2026-142546 and CVE-2026-150521 in jackson-databind and CVE-2026-142547 in
+         jackson-core (SNYK-JAVA-COMFASTERXMLJACKSONCORE-24426171, -24426211, -24426273;
+         SNYK-JAVA-TOOLSJACKSONCORE-24426172, -24426212, -24426274).
+         Drop these once Boot manages 2.21.10+ / 3.1.10+. -->
+    <jackson-2-bom.version>2.21.10</jackson-2-bom.version>
+    <jackson-bom.version>3.1.10</jackson-bom.version>
     <checkstyle.plugin.version>3.6.0</checkstyle.plugin.version>
     <checkstyle.version>14.5.0</checkstyle.version>
     <spotbugs.plugin.version>4.10.5.0</spotbugs.plugin.version>

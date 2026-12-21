@@ -187,8 +187,8 @@ trying inputs can work out your rules' thresholds. Protect it in the host applic
 
 ## Dependency versions
 
-This project builds on Spring Boot 4.2.1. Its own `pom.xml` raises one version that Spring Boot manages, `commons-codec`,
-to pick up a security fix sooner. **That override does not reach an application that uses Spring Boot's dependency
+This project builds on Spring Boot 4.2.1. Its own `pom.xml` raises three versions that Spring Boot manages, `commons-codec` and the two
+Jackson bills of materials (Jackson 2, which `kie-dmn-core` brings in, and Jackson 3), to pick up security fixes sooner. **That override does not reach an application that uses Spring Boot's dependency
 management.** You get the versions your own Spring Boot manages, so check them:
 
 | Library | Spring Boot 4.1.3 manages | Spring Boot 4.2.1 manages | Fixed in | What the fix is for |
@@ -201,6 +201,9 @@ value. Upgrading to Spring Boot 4.2.0 picks up the fix.
 
 The Commons Codec flaw only matters if your application uses its `GitIdentifiers` class on names from an untrusted
 source. Spring Boot 4.2.1 does not manage a fixed version yet, so set `commons-codec.version` to `1.23.0` yourself.
+
+Spring Boot 4.2.1 manages Jackson 2.21.9 and 3.1.9. This project uses 2.21.10 and 3.1.10 (`jackson-2-bom.version` and
+`jackson-bom.version`). To get the same in your application, set those two properties to those versions.
 
 **If you are on Spring Boot 4.1.0 to 4.1.2**, upgrade to 4.2.0 or later. Those versions manage Spring Security 7.1.2 or
 older, which has CVE-2026-59333 (IP address matching ignores the address family, so a request from an IPv6 address can
