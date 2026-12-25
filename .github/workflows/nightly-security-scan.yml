@@ -24,3 +24,20 @@ jobs:
       contents: read
     uses: ./.github/workflows/snyk-gate.yml
     secrets: inherit
+
+  # Second opinion that needs no account or secret: Trivy reads the POMs, the npm lockfiles and the workflow/config
+  # files in the repository. Blocks on HIGH or CRITICAL findings that have a published fix; unfixed ones are not blocking.
+  trivy:
+    name: Trivy scan
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scanners: vuln,secret,misconfig
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
