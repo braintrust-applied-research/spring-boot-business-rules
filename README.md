@@ -609,7 +609,8 @@ required reviewers so each release needs a manual approval:
 **Repository secret `SNYK_TOKEN`** (Settings → Secrets and variables → Actions) is the Snyk API token for the release
 gate. A Snyk service account token is preferable to a personal one. If the secret is missing, the `snyk` stage fails
 (it does not skip), so a release cannot go out without the scan. Snyk Code must be enabled for your Snyk organization
-for `snyk code test` to run.
+for `snyk code test` to run. The same gate also runs every night against `main` (`nightly-security-scan.yml`, 03:17 UTC, or
+by hand from the Actions tab, together with a Trivy filesystem scan that needs no secret), so a new vulnerability in a dependency is reported before the next release, not during it.
 
 Also required:
 
