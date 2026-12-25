@@ -26,7 +26,7 @@ jobs:
     secrets: inherit
 
   # Second opinion that needs no account or secret: Trivy reads the POMs, the npm lockfiles and the workflow/config
-  # files in the repository. Blocks on HIGH or CRITICAL findings that have a published fix; unfixed ones are not blocking.
+  # files in the repository. Blocks on MEDIUM or higher findings that have a published fix; unfixed ones are not blocking.
   trivy:
     name: Trivy scan
     runs-on: ubuntu-24.04
@@ -38,6 +38,6 @@ jobs:
         with:
           scan-type: fs
           scanners: vuln,secret,misconfig
-          severity: HIGH,CRITICAL
+          severity: MEDIUM,HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: '1'
