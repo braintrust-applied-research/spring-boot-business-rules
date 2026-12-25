@@ -47,3 +47,6 @@ settings-security.xml
 application-local.*
 *.tfstate
 *.tfstate.*
+
+# Active backlog tasks stay local; finished ones are moved to backlog/archive/tasks and are tracked
+backlog/tasks/
