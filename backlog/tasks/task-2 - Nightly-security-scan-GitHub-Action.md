@@ -31,4 +31,4 @@ ship was found only when a release was attempted. Scan `main` every night with t
 - [x] `.github/workflows/nightly-security-scan.yml` runs on `schedule` (daily) and `workflow_dispatch`
 - [x] The nightly workflow has a `trivy` job (`aquasecurity/trivy-action`, pinned by SHA) that fails on fixable MEDIUM-or-higher
 - [x] README and CONTRIBUTORS.md describe the nightly scan
-- [ ] After merge: run "Nightly security scan" once from the Actions tab and confirm it is green (needs `SNYK_TOKEN`)
+- [x] After merge: run "Nightly security scan" once from the Actions tab and confirm it is green (needs `SNYK_TOKEN`)
