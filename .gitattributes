@@ -24,7 +24,10 @@ NOTICE      text eol=lf
 
 # Windows scripts are the one place CRLF is required
 *.bat       text eol=crlf
-*.cmd       text eol=crlf
+# `.cmd` is only mvnw.cmd, which the Maven wrapper (and Dependabot) writes with CRLF. It is stored byte for byte, with no
+# conversion: `text eol=crlf` would make Git expect LF in the repository and report the file as modified on every
+# non-Windows checkout.
+*.cmd       -text
 
 # Binary: never touch or diff as text
 *.png       binary
